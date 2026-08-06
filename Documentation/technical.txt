@@ -1,0 +1,277 @@
+CHROMOSOME DETECTION AND ANALYSIS SYSTEM
+Technical Documentation
+
+1. SYSTEM OVERVIEW
+------------------
+The system is a comprehensive chromosome analysis platform that combines deep learning models, machine learning validation, and image processing to detect, classify, and analyze chromosomes from metaphase images.
+
+2. CORE TECHNOLOGIES
+-------------------
+2.1 Deep Learning Models
+    - YOLOv8 Detection Model
+      * Path: yolov8_chromosomes_v2/refined_training/weights/best.pt
+      * Confidence threshold: 0.25
+      * Purpose: Initial chromosome detection and bounding box generation
+    
+    - SAM (Segment Anything Model)
+      * Model type: ViT-H
+      * Checkpoint: sam_vit_h_4b8939.pth
+      * Purpose: Precise chromosome segmentation and mask generation
+    
+    - YOLOv8 Classifier
+      * Path: best.pt
+      * Multi-angle classification: [0, 90, 180, 270]
+      * Voting system for final classification
+
+    - Random Forest Validator
+      * Path: chromosome_random_forest.pkl
+      * Purpose: Validates classifications and detects misclassifications
+      * Features: Extracted from chromosome images
+
+2.2 GUI Framework
+    - PyQt5 (version 5.15.9)
+    - Components:
+      * Main window with image upload and processing controls
+      * Login system with user management
+      * Karyogram interface
+      * Denver system interface
+      * Bounding box editor
+      * Progress dialogs and notifications
+    - Features:
+      * Full-screen application
+      * Custom styling and animations
+      * Interactive controls
+      * Real-time feedback
+
+2.3 Image Processing Libraries
+    - OpenCV (cv2)
+      * Image reading and writing
+      * Grayscale conversion
+      * Contour detection
+      * Image thresholding
+      * Image rotation and transformation
+      * Binary image processing
+    
+    - PIL (Python Imaging Library)
+      * Image format conversion
+      * Image saving
+      * Image manipulation
+      * Transparency handling
+
+2.4 Data Processing Libraries
+    - NumPy
+      * Numerical operations
+      * Array manipulations
+      * Matrix operations
+    
+    - scikit-learn
+      * PCA for chromosome verticalization
+      * Data preprocessing
+      * Random Forest implementation
+    
+    - Collections
+      * defaultdict for class counting
+      * Counter for classification voting
+
+3. SYSTEM ARCHITECTURE
+---------------------
+3.1 File Structure
+    results/
+    ├── <image_name>/
+    │   ├── segments/                    # Initial chromosome segments
+    │   ├── ready_to_classify/          # Processed images for classification
+    │   ├── classified_ready_to_make_transparent/  # Classified chromosomes
+    │   ├── ready_to_display/           # Final transparent images
+    │   ├── validation_reports/         # Validation results
+    │   └── manual_bboxes.json         # Manual detection data
+
+3.2 Processing Pipeline
+    a. Initial Detection
+       - YOLOv8 detection
+       - Bounding box generation
+       - SAM refinement
+       - Contour extraction
+    
+    b. Image Processing
+       - Verticalization using PCA
+       - Automatic cropping
+       - Resizing with padding
+       - Upside-down detection
+       - Transparency generation
+    
+    c. Classification
+       - Multi-angle analysis
+       - Class voting
+       - Result organization
+    
+    d. Validation
+       - Random Forest validation
+       - Chromosome count verification
+       - Sex chromosome validation
+       - Group anomaly detection
+       - Reclassification tracking
+
+4. VALIDATION SYSTEM
+-------------------
+4.1 Random Forest Validation
+    a. Model Architecture
+       - Random Forest Classifier
+       - Feature extraction from images
+       - Classification validation
+       - Misclassification detection
+
+    b. Chromosome Groups (Denver System)
+       - Group A: Chromosomes 1-3
+       - Group B: Chromosomes 4-5
+       - Group C: Chromosomes 6-12, X
+       - Group D: Chromosomes 13-15
+       - Group E: Chromosomes 16-18
+       - Group F: Chromosomes 19-20
+       - Group G: Chromosomes 21-22, Y
+
+    c. Expected Group Sums
+       - Female (46,XX):
+         * A=6, B=4, C=16, D=6, E=6, F=4, G=4
+       - Male (46,XY):
+         * A=6, B=4, C=15, D=6, E=6, F=4, G=5
+
+4.2 Anomaly Detection
+    - Numerical anomalies:
+      * Turner syndrome (XO)
+      * Klinefelter syndrome (XXY)
+      * XYY syndrome
+      * XXYY syndrome
+    - Group anomalies:
+      * Incorrect group sums
+      * Misplaced chromosomes
+      * Missing chromosomes
+
+4.3 Correction System
+    a. Model-Guided Correction
+       - Random Forest predictions
+       - Feature distance calculations
+       - Move suggestions
+       - User confirmation
+
+    b. Outlier Detection
+       - Skeleton length analysis
+       - 1.2x threshold for outliers
+       - Priority for 'c' suffix images
+       - Automatic correction with confirmation
+
+5. DEVELOPMENT ENVIRONMENT
+-------------------------
+5.1 System Requirements
+    - Operating System: Windows 10
+    - Python 3.x
+    - CUDA support for GPU acceleration
+    - Sufficient RAM for image processing
+
+5.2 Dependencies
+    - PyQt5==5.15.9
+    - PyQt5-Qt5==5.15.2
+    - PyQt5-sip==12.12.2
+    - OpenCV
+    - NumPy
+    - scikit-learn
+    - torch
+    - ultralytics
+    - segment-anything
+    - PIL
+    - joblib
+
+6. SECURITY FEATURES
+-------------------
+6.1 User Authentication
+    - Password requirements:
+      * Minimum 12 characters
+      * Must include uppercase letters
+      * Must include special characters
+    - Secure password storage
+    - User management system
+
+6.2 Data Protection
+    - Secure file handling
+    - Input validation
+    - Error handling
+    - Data sanitization
+
+7. PERFORMANCE OPTIMIZATION
+--------------------------
+7.1 GPU Acceleration
+    - CUDA support for deep learning models
+    - GPU memory management
+    - Batch processing capabilities
+
+7.2 Processing Efficiency
+    - Multi-threading for UI responsiveness
+    - Efficient image caching
+    - Optimized image processing pipeline
+    - Memory management
+
+8. USER INTERFACE FEATURES
+-------------------------
+8.1 Main Window
+    - Image upload
+    - Detection controls
+    - Classification interface
+    - Result display
+    - Manual detection options
+
+8.2 Karyogram Interface
+    - Standard karyogram display
+    - Chromosome arrangement
+    - Export options
+    - Interactive controls
+
+8.3 Denver System Interface
+    - Group-based arrangement
+    - Chromosome movement
+    - Export capabilities
+    - Validation display
+
+9. ERROR HANDLING
+----------------
+9.1 System Errors
+    - Model loading failures
+    - Image processing errors
+    - Classification errors
+    - Validation errors
+
+9.2 User Feedback
+    - Progress indicators
+    - Error messages
+    - Validation reports
+    - Recovery options
+
+10. REPORTING SYSTEM
+-------------------
+10.1 Validation Reports
+     - Folder structure validation
+     - Image counts
+     - Reclassification results
+     - Missing chromosomes
+     - Misclassified images
+     - Detected anomalies
+     - Group anomalies
+
+10.2 Report Formats
+     - JSON format for machine processing
+     - Human-readable summaries
+     - Timestamp-based versioning
+     - Detailed error logging
+
+11. FUTURE ENHANCEMENTS
+----------------------
+11.1 Planned Features
+     - Batch processing capability
+     - Advanced anomaly detection
+     - Machine learning-based validation
+     - Cloud storage integration
+     - Multi-user collaboration
+
+11.2 Performance Improvements
+     - Enhanced GPU utilization
+     - Optimized memory usage
+     - Faster processing pipeline
+     - Improved accuracy

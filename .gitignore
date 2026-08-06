@@ -1,0 +1,124 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# PyInstaller
+*.manifest
+*.spec
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# PyCharm
+.idea/
+
+# Model files (large files - consider using Git LFS)
+*.pth
+*.pt
+*.pkl
+*.h5
+*.onnx
+*.pb
+
+# Data directories (large datasets)
+trueeee/runs/
+trueeee/detected/
+trueeee/enhanced/
+trueeee/labeled_crops/
+trueeee/matched_pairs/
+trueeee/metpahase_yolo_dataset/
+trueeee/single_chrom_yolo_dataset_plus_train/
+trueeee/yolo_dataset/
+
+# Results and temporary files
+desktopappchro/results/
+desktopappchro/transparent_chromosomes/
+transparent/sam_masks/
+transparent/transparent_chromosomes/
+featureextract/augmented/
+featureextract/ready_to_display/
+featureextract/validation_reports/
+
+# User data
+desktopappchro/users.txt
+
+# Logs
+*.log
+logs/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Docker
+.dockerignore
+
+# Node modules (if any)
+node_modules/
+HackJoy/node_modules/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# Accidental large media downloads (exceed GitHub 100MB limit)
+desktopappchro/SFX/
+trueeee/desktopappchro/SFX/
+
+# Images (optional - uncomment if you want to exclude test images)
+# *.jpg
+# *.jpeg
+# *.png
+# *.bmp
+
+# Git subdirectory (to avoid nested repos)
+desktopappchro/.git/
+
+# Build artifacts
+*.exe
+*.msi
+ChromosomeAnalyzer_Portable/
+
+# Nested project (copy of the DNAI-clone repo at D:\sout\last)
+lastt/
+
+# Documentation build
+Documentation/*.pdf

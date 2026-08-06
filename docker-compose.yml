@@ -1,0 +1,27 @@
+version: '3'
+
+services:
+  chromosome-analyzer:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: chromosome-analyzer
+    environment:
+      - DISPLAY=${DISPLAY}
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - ./:/app
+    network_mode: host
+    # Add resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+    # Add healthcheck
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import PyQt5; print('PyQt5 is working')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3 

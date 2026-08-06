@@ -1,0 +1,169 @@
+# Chromosome Detection and Analysis System - Complete Workflow
+
+## 1. Initial Setup and Login
+1. Launch the application
+2. Enter username and password
+3. Click login or press Enter
+4. Access settings through the gear icon (top-left):
+   - Change password:
+     * Must contain at least 8 characters
+     * Must include uppercase and lowercase letters
+     * Must include numbers
+     * Must include special characters
+   - Create new user:
+     * System suggests a secure password
+     * Password follows the same conditions
+     * User can accept or generate new suggestion
+   - View user management options
+
+## 2. Image Processing Workflow
+
+### 2.1 Image Upload and Detection
+1. Click "Upload Image" button
+2. Select a metaphase image file (.png, .jpg, .bmp)
+3. View uploaded image in the preview panel
+4. Click "Detect" button to start chromosome detection
+5. View real-time detection progress
+6. See detection results with:
+   - Bounding boxes around chromosomes
+   - Chromosome count
+
+### 2.2 Manual Detection (Optional)
+1. Click "Add Bounding Box" button
+2. Draw boxes around chromosomes manually
+3. Save manual selections
+4. Run detection on selected regions
+
+### 2.3 Classification Process
+1. Click "Classify" button after detection
+2. System processes each chromosome:
+   - Rotates through 0°, 90°, 180°, 270°
+   - Classifies at each angle
+   - Uses voting system for final classification
+   - Creates transparent images of classified chromosomes
+3. View classification results:
+   - Gallery of classified chromosomes
+   - Buttons to generate:
+     * Standard Karyogram
+     * Denver System Karyogram
+
+## 3. Karyogram Generation and Manipulation
+
+### 3.1 Standard Karyogram
+1. Click "Generate Karyogram" button
+2. View chromosomes in the gallery
+3. Chromosome Manipulation:
+   - Drag and drop between unplaced panel and main grid
+   - Move chromosomes within the grid
+   - Remove chromosomes by dragging to unplaced panel
+   - Click on chromosome to open inspector:
+     * Adjust rotation
+     * Modify scale
+     * Toggle mirroring
+     * Fine-tune position
+     * Adjust quality (contrast, brightness, sharpness)
+4. Keyboard Controls:
+   - Q/E: Rotate
+   - M: Mirror
+   - +/-: Scale
+   - Ctrl + mouse wheel: Fine scaling
+5. Export karyogram as PNG
+
+### 3.2 Denver System Karyogram
+1. Click "Generate Denver System Karyogram"
+2. View chromosomes organized by groups:
+   - A: Chromosomes 1-3
+   - B: Chromosomes 4-5
+   - C: Chromosomes 6-12, X
+   - D: Chromosomes 13-15
+   - E: Chromosomes 16-18
+   - F: Chromosomes 19-20
+   - G: Chromosomes 21-22, Y
+3. Chromosome Manipulation:
+   - Move chromosomes within groups
+   - Click on chromosome to open inspector:
+     * Adjust rotation
+     * Modify scale
+     * Toggle mirroring
+     * Fine-tune position
+     * Adjust quality (contrast, brightness, sharpness)
+4. Keyboard Controls:
+   - Q/E: Rotate
+   - M: Mirror
+   - +/-: Scale
+   - Ctrl + mouse wheel: Fine scaling
+5. Export Denver system karyogram as PNG
+
+## 4. Validation and Review
+
+### 4.1 Automatic Validation
+1. System checks:
+   - Total chromosome count (should be 46)
+   - Sex chromosome configuration
+   - Missing chromosomes
+   - Misclassifications
+2. Anomaly Detection:
+   - System checks against anomaly database
+   - If anomaly found:
+     * Displays anomaly type
+     * Shows relevant information
+     * Provides reference data
+3. Misclassification Handling:
+   - System prompts user to confirm changes
+   - User can accept or reject modifications
+   - Changes are logged for future reference
+
+### 4.2 Manual Review
+1. Review classified chromosomes
+2. Check for misclassifications
+3. Verify chromosome arrangements
+4. If issues found:
+   - Re-detect if needed
+   - Re-classify chromosomes
+   - Generate new karyograms
+
+## 5. Image Processing Features
+
+### 5.1 Preview Options
+1. View full-size detection results
+2. Zoom in/out of images
+3. Pan around large images
+
+### 5.2 Result Management
+1. View processed chromosome segments
+2. Check classification results
+3. Review final karyogram arrangements
+
+## 6. System Navigation
+1. Main Controls:
+   - Access settings through gear icon (top-left)
+   - Use keyboard shortcuts for chromosome manipulation:
+     * Q/E: Rotate
+     * M: Mirror
+     * +/-: Scale
+     * Ctrl + mouse wheel: Fine scaling
+
+## 7. Error Handling
+1. User Feedback (During Validation):
+   - View validation status
+   - See chromosome count warnings
+   - View anomaly detection results
+   - Confirm misclassification changes
+
+## 8. Chromosome Inspector
+1. Access:
+   - Click on any chromosome in karyogram or Denver system
+2. Features:
+   - Rotation control
+   - Scale adjustment
+   - Mirror toggle
+   - Position fine-tuning
+   - Quality adjustments:
+     * Contrast
+     * Brightness
+     * Sharpness
+   - Real-time preview of changes
+3. Apply changes:
+   - Changes apply immediately
+   - Can be adjusted multiple times
+   - Changes persist until modified again

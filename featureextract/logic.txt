@@ -1,0 +1,106 @@
+# logic.txt
+
+## Overview
+
+This system validates, corrects, and reports on the structure and content of a karyotype image dataset. It ensures that each chromosome folder (1–22, X, Y) contains exactly two images, detects and corrects misclassifications, and checks for known chromosomal anomalies. The process is interactive, user-friendly, and scientifically robust.
+
+---
+
+## 1. Folder Structure and Image Count Validation
+
+- Folder Structure:
+  The script checks that all expected chromosome folders (1–22, X, Y) exist in the input directory.
+- Image Counting:
+  It counts the number of images in each folder and records the results.
+  Any folder with more or fewer than 2 images is flagged for correction.
+
+---
+
+## 2. Misplaced Autosomes Correction
+
+### Goal:
+Ensure every autosome folder (1–22) contains exactly 2 images.
+
+### Correction Workflow:
+
+#### A. Prioritize Moving Images
+- For folders with 3 images (overfull) and folders with 1 image (underfull):
+  - Model Prediction:
+    For each image in overfull folders, a trained Random Forest model predicts the most likely chromosome label.
+  - Feature Distance:
+    If model predictions are inconclusive, the script calculates the feature distance between images in overfull and underfull folders to find the best match.
+  - Best Move Suggestion:
+    The script suggests moving the single best candidate image (based on model and distance) from an overfull to an underfull folder.
+  - Interactive Approval:
+    The user is prompted to approve or reject each suggested move.
+    - If approved, the image is moved and renamed to match the target folder (e.g., `14a.png`, `14b.png`), using the next available letter suffix.
+    - If rejected, the suggestion is not repeated for the same image/folder pair.
+
+#### B. Only If No Moves Are Possible: Deletion of Outliers
+- If no valid moves remain, the script checks for outlier images in overfull folders:
+  - Outlier Detection:
+    Uses skeleton length (a feature) to identify outliers.
+    - If the longest or shortest skeleton is an outlier (1.2x longer/shorter than the next), it is suggested for deletion.
+    - Images ending with 'c' are prioritized for deletion if they are outliers.
+  - Interactive Approval:
+    The user is prompted to approve or reject each deletion.
+
+#### C. Loop and Re-evaluation
+- After each move or deletion, the script re-counts images and re-evaluates the folder state.
+- The process repeats until all folders have exactly 2 images or no further corrections can be made.
+
+---
+
+## 3. Sex Chromosome and Group Anomaly Checks
+
+- After all corrections, the script checks for:
+  - Sex Chromosome Anomalies:
+    Ensures X and Y counts match healthy male (46,XY) or female (46,XX) karyotypes.
+  - Group Anomalies:
+    Chromosomes are grouped (A–G), and the sum of images in each group is compared to expected values for healthy karyotypes.
+  - Known Numerical Anomalies:
+    The script checks for common syndromes (e.g., trisomies, monosomies) using an anomaly database.
+
+---
+
+## 4. Reclassification and Interactive Correction
+
+- Reclassification:
+  All images are reclassified using the trained model.
+  Any image whose predicted label does not match its folder is flagged.
+- Interactive Correction:
+  The user is prompted to approve or reject moving each misclassified image to its predicted folder.
+
+---
+
+## 5. Reporting and Visualization
+
+- Report Generation:
+  A comprehensive report is generated, including:
+    - Folder structure and image count summary
+    - Corrections made (moves, deletions)
+    - Anomalies detected
+    - Advanced visualizations (bar plots, heatmaps, violin plots)
+- User Feedback:
+  The script prints a summary and details of all actions and findings.
+
+---
+
+## 6. Key Safeguards and User Experience
+
+- No Infinite Loops:
+  The script tracks rejected moves to avoid repeated prompts.
+- No Overwriting:
+  When moving images, the script assigns the next available letter suffix in the target folder.
+- Interactive and Transparent:
+  All corrections require user approval, and all actions are logged and reported.
+
+---
+
+## 7. Extensibility
+
+- The system is modular, allowing for easy updates to the model, feature extraction, anomaly database, and reporting logic.
+
+---
+
+**This logic ensures robust, accurate, and user-friendly validation and correction of karyotype image datasets.** 

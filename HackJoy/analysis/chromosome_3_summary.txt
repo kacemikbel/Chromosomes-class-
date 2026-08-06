@@ -1,0 +1,2 @@
+Arc length of chromosome: 2644.99 pixels
+Centromere index: 207

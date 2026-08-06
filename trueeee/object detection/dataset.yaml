@@ -1,0 +1,7 @@
+path: ./trueeee/matched_pairs  # dataset root dir
+train: .  # train images (relative to 'path')
+val: .  # val images (relative to 'path')
+
+# Classes
+names:
+  0: chromosome  # class names 

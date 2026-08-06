@@ -1,0 +1,3 @@
+filename,centromere_index,min_width,max_width,mean_width,std_width,p_arm_length,q_arm_length
+chromosome_3.png,599,2.0,18.31124534838645,6.5659068178904265,3.4612262578187845,599,8
+chromosome_3.png,605,2.0,18.86209847450254,6.650082828968905,3.597542107193675,605,8

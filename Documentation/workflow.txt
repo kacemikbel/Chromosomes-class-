@@ -1,0 +1,72 @@
+Chapter 1: General Context and Introduction
+1.1 Introduction
+1.2 Hosting Institution / Lab / Supervisor Presentation
+1.3 Background and Motivation
+1.4 General Objectives of the Project
+1.5 Overview of Genetic Analysis & Importance of Karyotyping
+1.6 Report Structure
+
+Chapter 2: Problem Statement and Existing Systems
+2.1 Definition of the Problem
+2.2 Challenges in Current Chromosome Analysis Techniques
+2.3 Summary of Requirements in Clinical Diagnosis
+2.4 Review of Existing Systems (Open Source & Closed Source)
+ • KaryoScope, CaryoSoft, DeepKaryo (mention limitations)
+2.5 Why Existing Tools are Insufficient
+2.6 The Need for a Modular, Smart and Customizable Tool
+
+Chapter 3: Proposed Solution and Methodology
+3.1 Project Overview
+3.2 Architecture Overview
+ • Detection → Segmentation → Classification → Validation → Karyogram Generation
+3.3 Tools & Technologies
+ • YOLOv8, SAM, Random Forest, PyQt5
+ • IDE: VSCode
+ • OS: Windows 11
+ • Labeling tool: LabelMe
+3.4 Functional Components
+ • Detection using YOLOv8
+ • Segmentation using SAM
+ • Classification with voting mechanism
+ • Validation via Random Forest
+ • Export as standard or Denver karyogram
+3.5 Security & Authentication Mechanisms
+3.6 Development Constraints
+
+Chapter 4: Analysis and Specification of Requirements
+4.1 Functional Requirements
+ • User login & management
+ • Image upload & processing
+ • Chromosome inspection & correction
+ • Export options
+4.2 Non-Functional Requirements
+ • Performance (GPU acceleration)
+ • Usability (intuitive UI)
+ • Security (password policies, file validation)
+4.3 Use Case Diagrams
+4.4 Activity Diagram (From image upload to karyogram output)
+
+Chapter 5: Implementation and Testing
+5.1 File Structure and Folder Hierarchy
+5.2 Detection + Segmentation Workflow
+5.3 Classification Logic with Rotation & Voting
+5.4 Karyogram Grid & Denver System Logic
+5.5 Validation Rules & Database Checks
+5.6 Error Handling, Feedback Mechanisms
+5.7 Testing Scenarios & Results
+ • Unit Tests
+ • Performance Tests
+ • Anomaly Detection Validation
+5.8 Sample Results and Visual Outputs
+
+Chapter 6: Conclusion and Perspectives
+6.1 Summary of Achievements
+6.2 Difficulties Encountered
+6.3 Project Limitations
+6.4 Suggestions for Future Work
+ • Batch mode
+ • Deep learning validation
+ • Cloud access & report sharing
+ • Support for structural anomalies
+6.5 Final Thoughts
+
